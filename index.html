@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitara Budju - Web Developer</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #0a0a0a;
+      color: #fff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 5%;
+      background: #111;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.5em;
+      color: #e60023;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #ccc;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #e60023;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.5em;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 5%;
+      gap: 50px;
+      min-height: 90vh;
+    }
+
+    .hero-text {
+      max-width: 500px;
+      animation: fadeInUp 1.2s ease-in-out;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8em;
+      color: #e60023;
+    }
+
+    .hero-text h2 {
+      font-weight: 400;
+      margin-bottom: 15px;
+    }
+
+    .hero-text p {
+      color: #ccc;
+      margin-bottom: 25px;
+    }
+
+    .cta-buttons .btn {
+      display: inline-block;
+      margin-right: 15px;
+      padding: 10px 25px;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .primary-btn {
+      background: #e60023;
+      color: #fff;
+    }
+
+    .secondary-btn {
+      border: 1px solid #e60023;
+      color: #e60023;
+    }
+
+    .primary-btn:hover {
+      transform: scale(1.05);
+      background: #b5001b;
+    }
+
+    .secondary-btn:hover {
+      transform: scale(1.05);
+      background: #e60023;
+      color: #fff;
+    }
+
+    /* Social Links */
+    .social-links {
+      margin-top: 25px;
+      display: flex;
+      gap: 18px;
+    }
+
+    .social-links a {
+      color: #e60023;
+      font-size: 1.3em;
+      transition: 0.3s;
+    }
+
+    .social-links a:hover {
+      transform: scale(1.2);
+      color: #fff;
+    }
+
+    /* Hero Image */
+    .hero-img img {
+      width: 280px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #e60023;
+      transition: 0.4s ease;
+    }
+
+    .hero-img img:hover {
+      transform: scale(1.08) rotate(3deg);
+      box-shadow: 0 0 25px #e60023;
+    }
+
+    /* Section Titles */
+    .section-title {
+      text-align: center;
+      margin: 60px 0 30px;
+      font-size: 2em;
+      color: #e60023;
+    }
+
+    /* About */
+    .about-section {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 20px;
+      color: #ccc;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding: 0 5%;
+    }
+
+    .project-card {
+      background: #111;
+      padding: 25px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      background: #1a1a1a;
+      box-shadow: 0 0 10px #e60023;
+    }
+
+    .view-project-link {
+      color: #e60023;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* CONTACT */
+    .contact-section {
+      padding: 60px 5%;
+      text-align: center;
+    }
+
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      text-align: center;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background: #111;
+      color: #fff;
+      font-size: 1em;
+    }
+
+    /* ✅ Bouton bien arrangé */
+    .contact-form button {
+      background: #e60023;
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1em;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+      align-self: center;
+      width: fit-content;
+      transition: 0.3s ease;
+    }
+
+    .contact-form button:hover {
+      background: #b5001b;
+      transform: scale(1.08);
+      box-shadow: 0 0 15px #e60023;
+    }
+
+    /* Contact links */
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 25px;
+    }
+
+    .contact-links a {
+      color: #e60023;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .contact-links a:hover {
+      color: #fff;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      font-size: 0.9em;
+      background: #111;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        background: #111;
+        width: 100%;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        text-align: center;
+        padding: 20px 0;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .hero-section {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .hero-img img {
+        width: 220px;
+        height: 220px;
+      }
+
+      .social-links {
+        justify-content: center;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">KitDev</div>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero-section">
+    <div class="hero-text">
+      <h3>Hello, I'm</h3>
+      <h1>Kitara Budju</h1>
+      <h2>A Passionate Web Developer</h2>
+      <p>
+        I build elegant, responsive, and user-friendly websites.  
+        My focus is on clean code, creative design, and continuous learning.  
+        Every project I create reflects my passion and dedication to digital art.
+      </p>
+
+      <div class="cta-buttons">
+        <a href="#contact" class="btn primary-btn">Let's Talk</a>
+        <a href="#portfolio" class="btn secondary-btn">See My Work</a>
+      </div>
+
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/kitara-budju-4ba40a384"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/kitarabudju4-prog"><i class="fab fa-github"></i></a>
+        <a href="https://www.instagram.com/kita_rabudju"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+
+    <div class="hero-img">
+      <img src="IMG_8491.JPG" alt="Kitara Budju" />
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact-section">
+    <h2 class="section-title">Contact Me</h2>
+    <p>Got a project, idea, or collaboration in mind? Let’s make it happen.</p>
+
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="6" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <div class="contact-links">
+      <a href="kitarabudju4@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+      <a href="https://www.linkedin.com/in/kitara-budju-4ba40a384"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+      <a href="https://github.com/kitarabudju4-prog"><i class="fab fa-github"></i> GitHub</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Kitara Budju — Crafted with passion and purpose.</p>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => navLinks.classList.toggle('active'));
+  </script>
+</body>
+</html>
